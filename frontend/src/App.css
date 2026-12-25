@@ -1,0 +1,121 @@
+.app-layout {
+    display: flex;
+    min-height: 100vh;
+}
+.sidebar {
+    width: 250px;
+    height: 100vh;
+    position: sticky;
+    top: 0;
+    overflow-y: auto;
+    flex-shrink: 0;
+    background-color: #172b4d;
+    color: white;
+}
+.sidebar-link {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    padding: 12px 15px;
+    color: #e2e8f0;
+    text-decoration: none;
+    border-radius: 6px;
+    transition: 0.2s;
+}
+.sidebar-link:hover {
+    background-color: #29446b;
+    color: white;
+}
+.sidebar-link.active {
+    background-color: #2563eb;
+    color: white;
+}
+.main-content {
+    flex: 1;
+    min-width: 0;
+    background-color: #f4f7fb;
+}
+.top-navbar {
+    min-height: 65px;
+    color: #172b4d;
+}
+.page-title {
+    color: #172b4d;
+    font-weight: 600;
+}
+.form-label {
+    font-weight: 500;
+    color: #334155;
+}
+.table th {
+    white-space: nowrap;
+    color: #172b4d;
+    font-size: 14px;
+}
+.table td {
+    font-size: 14px;
+}
+.card h5 {
+    color: #172b4d;
+    font-weight: 600;
+}
+.login-page {
+    min-height: 100vh;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    background-color: #f4f7fb;
+    padding: 30px 15px;
+}
+.login-banner {
+    background-color: #172b4d;
+    color: white;
+    min-height: 450px;
+}
+.login-page .card {
+    border-radius: 15px;
+}
+.login-page .form-control {
+    padding: 12px;
+}
+.login-page .input-group-text {
+    background-color: #f8f9fa;
+    color: #172b4d;
+}
+@media print {
+    body * {
+        visibility: hidden;
+    }
+    #invoice-print,
+    #invoice-print * {
+        visibility: visible;
+    }
+    #invoice-print {
+        position: absolute;
+        left: 0;
+        top: 0;
+        width: 100%;
+        padding: 20px;
+        background-color: white;
+        color: black;
+    }
+    .sidebar,
+    .top-navbar,
+    .no-print {
+        display: none !important;
+    }
+    .app-layout,
+    .main-content,
+    .page-content {
+        display: block !important;
+        width: 100% !important;
+        margin: 0 !important;
+        padding: 0 !important;
+    }
+    #invoice-print .table-responsive {
+        overflow: visible !important;
+    }
+    #invoice-print tr {
+        break-inside: avoid;
+    }
+}
